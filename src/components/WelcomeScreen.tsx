@@ -1,6 +1,6 @@
 "use client";
 import { useUser } from "@auth0/nextjs-auth0";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Box, Button, Container, VStack } from "@chakra-ui/react";
 import { AUTH_ROUTES, RETURN_TO_PARAM } from "@/app/route-constants";
@@ -24,7 +24,11 @@ export default function WelcomeScreen() {
   }, [returnTo]);
 
   const handleContinue = () => {
-    router.push(`${AUTH_ROUTES.LOGIN}?${RETURN_TO_PARAM}=${returnToUrl}`);
+    if (returnToUrl) {
+      router.push(`${AUTH_ROUTES.LOGIN}?${RETURN_TO_PARAM}=${returnToUrl}`);
+    } else {
+      router.push(AUTH_ROUTES.LOGIN);
+    }
   };
 
   if (isLoading) {

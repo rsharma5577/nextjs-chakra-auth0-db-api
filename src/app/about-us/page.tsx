@@ -1,7 +1,6 @@
 import Image from "next/image";
 import {
   Box,
-  Flex,
   Text,
   Heading,
   Container,
